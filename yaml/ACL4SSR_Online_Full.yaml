@@ -1,3 +1,33 @@
+# Clash Party YAML 覆写。当前网络负责普通查询，代理节点承载受限域名的加密 DNS 查询。
+dns:
+  enable: true
+  default-nameserver:
+    - system
+  nameserver:
+    - system
+  proxy-server-nameserver:
+    - https://dns.alidns.com/dns-query
+    - https://doh.pub/dns-query
+  respect-rules: false
+  direct-nameserver: []
+  fallback: []
+  nameserver-policy:
+    # 尖括号保留域名匹配符开头的 +，校园域名交给当前网络的 DNS。
+    '<+.edu.cn>':
+      - system
+    'rule-set:ProxyGFWlist,OpenAi,AI':
+      - 'https://1.1.1.1/dns-query#🚀 节点选择'
+      - 'https://8.8.8.8/dns-query#🚀 节点选择'
+  # 追加到订阅的 fake-ip 例外，校园服务和 Windows 联网检测使用真实地址。
+  +fake-ip-filter:
+    - '+.edu.cn'
+    - '+.lan'
+    - '+.local'
+    - '+.msftncsi.com'
+    - dns.msftnsci.com
+    - www.msftnsci.com
+    - www.msftconnecttest.com
+
 proxy-groups:
   - name: 🚀 节点选择
     type: select
@@ -468,14 +498,14 @@ rule-providers:
   ChinaDomain:
     url: https://testingcf.jsdelivr.net/gh/ACL4SSR/ACL4SSR@master/Clash/ChinaDomain.list
     path: ./ruleset/ChinaDomain.list
-    behavior: domain
+    behavior: classical
     interval: 86400
     format: text
     type: http
   ChinaCompanyIp:
     url: https://testingcf.jsdelivr.net/gh/ACL4SSR/ACL4SSR@master/Clash/ChinaCompanyIp.list
     path: ./ruleset/ChinaCompanyIp.list
-    behavior: ipcidr
+    behavior: classical
     interval: 86400
     format: text
     type: http
@@ -492,6 +522,7 @@ rules:
   - "RULE-SET,UnBan,🎯 全球直连"
   - "RULE-SET,BanAD,🛑 广告拦截"
   - "RULE-SET,BanProgramAD,🍃 应用净化"
+  - "DOMAIN-SUFFIX,edu.cn,DIRECT"
   - "RULE-SET,GoogleFCM,📢 谷歌FCM"
   - "RULE-SET,GoogleCN,🎯 全球直连"
   - "RULE-SET,SteamCN,🎯 全球直连"
@@ -500,8 +531,8 @@ rules:
   - "RULE-SET,Microsoft,Ⓜ️ 微软服务"
   - "RULE-SET,Apple,🍎 苹果服务"
   - "RULE-SET,Telegram,📲 电报消息"
-  - "RULE-SET,AI,🤖 AI"
   - "RULE-SET,OpenAi,💬 OpenAi"
+  - "RULE-SET,AI,🤖 AI"
   - "RULE-SET,NetEaseMusic,🎶 网易音乐"
   - "RULE-SET,Epic,🎮 游戏平台"
   - "RULE-SET,Origin,🎮 游戏平台"
