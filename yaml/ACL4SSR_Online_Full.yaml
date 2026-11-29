@@ -15,7 +15,10 @@ dns:
     # 尖括号保留域名匹配符开头的 +，校园域名交给当前网络的 DNS。
     '<+.edu.cn>':
       - system
-    'rule-set:ProxyGFWlist,OpenAi,AI':
+    # 下载 CDN 使用当前网络的 DNS，社区使用代理侧的加密 DNS。
+    'rule-set:SteamDirectCDN,SteamCN':
+      - system
+    'rule-set:SteamCommunity,ProxyGFWlist,OpenAi,AI':
       - 'https://1.1.1.1/dns-query#🚀 节点选择'
       - 'https://8.8.8.8/dns-query#🚀 节点选择'
   # 追加到订阅的 fake-ip 例外，校园服务和 Windows 联网检测使用真实地址。
@@ -341,6 +344,34 @@ rule-providers:
     interval: 86400
     format: text
     type: http
+  # SteamCN 已覆盖国内下载域名和 steamcontent.com，此处补充 SteamPipe、客户端更新和共享静态 CDN。
+  SteamDirectCDN:
+    type: inline
+    behavior: domain
+    payload:
+      - 'steampipe.akamaized.net'
+      - 'steamcdn-a.akamaihd.net'
+      - 'client-update.steamstatic.com'
+      - 'client-update.*.steamstatic.com'
+      - 'media.st.dl.eccdnx.com'
+      - 'cdn.steamstatic.com'
+      - 'cdn.*.steamstatic.com'
+      - 'shared.steamstatic.com'
+      - 'shared.*.steamstatic.com'
+      - 'store.steamstatic.com'
+  SteamCommunity:
+    type: inline
+    behavior: domain
+    payload:
+      - '+.steamcommunity.com'
+      - '+.steam-chat.com'
+      - 'login.steampowered.com'
+      - 'community.steamstatic.com'
+      - 'community.*.steamstatic.com'
+      - 'avatars.steamstatic.com'
+      - 'avatars.*.steamstatic.com'
+      - 'steamcommunity-a.akamaihd.net'
+      - 'steamuserimages-a.akamaihd.net'
   SteamCN:
     url: https://testingcf.jsdelivr.net/gh/ACL4SSR/ACL4SSR@master/Clash/Ruleset/SteamCN.list
     path: ./ruleset/SteamCN.list
@@ -525,7 +556,10 @@ rules:
   - "DOMAIN-SUFFIX,edu.cn,DIRECT"
   - "RULE-SET,GoogleFCM,📢 谷歌FCM"
   - "RULE-SET,GoogleCN,🎯 全球直连"
-  - "RULE-SET,SteamCN,🎯 全球直连"
+  # 下载固定直连，社区使用日常代理。两者优先于后面的通用 Steam 规则。
+  - "RULE-SET,SteamDirectCDN,DIRECT"
+  - "RULE-SET,SteamCN,DIRECT"
+  - "RULE-SET,SteamCommunity,🚀 节点选择"
   - "RULE-SET,Bing,Ⓜ️ 微软Bing"
   - "RULE-SET,OneDrive,Ⓜ️ 微软云盘"
   - "RULE-SET,Microsoft,Ⓜ️ 微软服务"
