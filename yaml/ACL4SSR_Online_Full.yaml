@@ -274,7 +274,7 @@ proxy-groups:
     tolerance: 50
   - name: 🇺🇲 美国节点
     include-all: true
-    filter: (?i)美|波特兰|达拉斯|俄勒冈|凤凰城|费利蒙|硅谷|拉斯维加斯|洛杉矶|圣何塞|圣克拉拉|西雅图|芝加哥|US|United States
+    filter: '(?i)^\s*(?:🇺🇸|🇺🇲|美国|美國|United\s+States\b|USA?(?:$|[^A-Za-z])|波特兰|达拉斯|俄勒冈|凤凰城|费利蒙|硅谷|拉斯维加斯|洛杉矶|圣何塞|圣克拉拉|西雅图|芝加哥)'
     type: url-test
     interval: 300
     tolerance: 50
@@ -574,6 +574,7 @@ rules:
   - "RULE-SET,Apple,🍎 苹果服务"
   - "RULE-SET,Telegram,📲 电报消息"
   - "RULE-SET,OpenAi,💬 OpenAi"
+  - "DOMAIN,gemini.gstatic.com,🤖 AI"
   - "RULE-SET,AI,🤖 AI"
   - "RULE-SET,NetEaseMusic,🎶 网易音乐"
   - "RULE-SET,Epic,🎮 游戏平台"
