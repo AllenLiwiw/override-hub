@@ -1,0 +1,17 @@
+# 国内镜像及其下载域名
+DOMAIN-SUFFIX,npmmirror.com
+DOMAIN,mirrors.tuna.tsinghua.edu.cn
+DOMAIN,pypi.tuna.tsinghua.edu.cn
+DOMAIN,mirrors.aliyun.com
+DOMAIN,maven.aliyun.com
+
+# 可直连的官方包、索引和工具链
+DOMAIN,registry.npmjs.org
+DOMAIN,pypi.org
+DOMAIN,files.pythonhosted.org
+DOMAIN,nodejs.org
+DOMAIN,index.crates.io
+DOMAIN,static.crates.io
+DOMAIN,static.rust-lang.org
+DOMAIN,repo.maven.apache.org
+DOMAIN,repo1.maven.org

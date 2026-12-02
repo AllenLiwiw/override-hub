@@ -1,0 +1,21 @@
+# GitHub（网页、Git HTTPS、API、Raw、Release、Packages）
+DOMAIN-SUFFIX,github.com
+DOMAIN-SUFFIX,githubusercontent.com
+DOMAIN-SUFFIX,githubassets.com
+DOMAIN,ghcr.io
+
+# Hugging Face Hub、LFS 和 Xet
+DOMAIN-SUFFIX,huggingface.co
+DOMAIN-SUFFIX,hf.co
+
+# Docker Hub 鉴权、仓库和镜像层
+DOMAIN-SUFFIX,docker.io
+DOMAIN,hub.docker.com
+DOMAIN,production.cloudflare.docker.com
+DOMAIN,production.cloudfront.docker.com
+DOMAIN,docker-images-prod.6aa30f8b08e16409b46e0173d6de2f56.r2.cloudflarestorage.com
+
+# Go 官方模块服务、Rust 官方仓库 API
+DOMAIN,proxy.golang.org
+DOMAIN,sum.golang.org
+DOMAIN,crates.io

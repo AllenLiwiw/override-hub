@@ -18,7 +18,16 @@ dns:
     # 下载 CDN 使用当前网络的 DNS，商店和社区使用代理侧的加密 DNS。
     'rule-set:SteamDirectCDN,SteamCN':
       - system
-    'rule-set:SteamStore,SteamCommunity,ProxyGFWlist,OpenAi,AI':
+    # AI 域名优先使用原 DNS 出口，包括与 GitHub 下载域名重叠的 Copilot。
+    'rule-set:OpenAi,AI':
+      - 'https://1.1.1.1/dns-query#🚀 节点选择'
+      - 'https://8.8.8.8/dns-query#🚀 节点选择'
+    'rule-set:DevelopmentDirect':
+      - system
+    'rule-set:DevelopmentProxy':
+      - 'https://1.1.1.1/dns-query#🛠️ 开发代理'
+      - 'https://8.8.8.8/dns-query#🛠️ 开发代理'
+    'rule-set:SteamStore,SteamCommunity,ProxyGFWlist':
       - 'https://1.1.1.1/dns-query#🚀 节点选择'
       - 'https://8.8.8.8/dns-query#🚀 节点选择'
   # 追加到订阅的 fake-ip 例外，校园服务和 Windows 联网检测使用真实地址。
@@ -89,6 +98,15 @@ proxy-groups:
       - 🇭🇰 香港节点
       - 🚀 手动切换
       - DIRECT
+  - name: 🛠️ 开发代理
+    type: fallback
+    include-all: true
+    exclude-filter: '(?i)高倍|[2-9][0-9]*[x×]|剩余|到期|套餐|客服|邮箱|公告|^支持AI[:：]|官网|订阅信息|traffic left|expire|official site'
+    url: https://raw.githubusercontent.com/github/gitignore/main/README.md
+    expected-status: 200
+    interval: 600
+    timeout: 7000
+    lazy: false
   - name: 📹 油管视频
     type: select
     proxies:
@@ -435,6 +453,22 @@ rule-providers:
     interval: 86400
     format: text
     type: http
+  DevelopmentDirect:
+    url: https://testingcf.jsdelivr.net/gh/AllenLiwiw/override-hub@main/rules/DevelopmentDirect.list
+    path: ./ruleset/DevelopmentDirect.list
+    behavior: classical
+    interval: 86400
+    format: text
+    type: http
+    proxy: DIRECT
+  DevelopmentProxy:
+    url: https://testingcf.jsdelivr.net/gh/AllenLiwiw/override-hub@main/rules/DevelopmentProxy.list
+    path: ./ruleset/DevelopmentProxy.list
+    behavior: classical
+    interval: 86400
+    format: text
+    type: http
+    proxy: DIRECT
   NetEaseMusic:
     url: https://testingcf.jsdelivr.net/gh/ACL4SSR/ACL4SSR@master/Clash/Ruleset/NetEaseMusic.list
     path: ./ruleset/NetEaseMusic.list
@@ -576,6 +610,9 @@ rules:
   - "RULE-SET,OpenAi,💬 OpenAi"
   - "DOMAIN,gemini.gstatic.com,🤖 AI"
   - "RULE-SET,AI,🤖 AI"
+  # 开发分流在 AI 和 OpenAI 之后，在通用代理和兜底规则之前。
+  - "RULE-SET,DevelopmentDirect,DIRECT"
+  - "RULE-SET,DevelopmentProxy,🛠️ 开发代理"
   - "RULE-SET,NetEaseMusic,🎶 网易音乐"
   - "RULE-SET,Epic,🎮 游戏平台"
   - "RULE-SET,Origin,🎮 游戏平台"
